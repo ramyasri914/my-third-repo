@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fitness Tracker Dashboard</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4f8;
+    }
+
+    header {
+      background: #2ecc71;
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+    }
+
+    .dashboard {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      width: 280px;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: #2c3e50;
+    }
+
+    .card p {
+      font-size: 1.6rem;
+      color: #27ae60;
+    }
+
+    .progress-circle {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      background: conic-gradient(#27ae60 0% 75%, #ecf0f1 75% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #2c3e50;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background: #2ecc71;
+      color: white;
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fitness Tracker Dashboard</h1>
+  </header>
+
+  <div class="dashboard">
+    <div class="card">
+      <h3>Steps Today</h3>
+      <p id="steps">0</p>
+    </div>
+
+    <div class="card">
+      <h3>Calories Burned</h3>
+      <p id="calories">0 kcal</p>
+    </div>
+
+    <div class="card">
+      <h3>Workout Time</h3>
+      <p id="workout">0 mins</p>
+    </div>
+
+    <div class="card">
+      <h3>Daily Goal Progress</h3>
+      <div class="progress-circle" id="progress">0%</div>
+    </div>
+  </div>
+
+  <footer>
+    Keep pushing! You're doing great! 💪
+  </footer>
+
+  <script>
+    // Sample Fitness Data (simulate real data)
+    const steps = 8120;
+    const calories = 560;
+    const workoutMinutes = 45;
+    const dailyGoalPercent = Math.min((steps / 10000) * 100, 100).toFixed(0); // goal: 10,000 steps
+
+    // Update DOM
+    document.getElementById("steps").innerText = steps;
+    document.getElementById("calories").innerText = calories + " kcal";
+    document.getElementById("workout").innerText = workoutMinutes + " mins";
+    document.getElementById("progress").innerText = dailyGoalPercent + "%";
+    document.getElementById("progress").style.background = `conic-gradient(#27ae60 0% ${dailyGoalPercent}%, #ecf0f1 ${dailyGoalPercent}% 100%)`;
+  </script>
+</body>
+</html>
